@@ -3,6 +3,33 @@
 <head>
     <script async custom-element="amp-auto-ads"
         src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js">
+    const welcomeModal = document.getElementById('welcome-modal');
+const welcomeVideo = welcomeModal?.querySelector('video');
+const closeWelcomeVideo = document.getElementById('close-welcome-video');
+
+function closeWelcomeModal() {
+    if (welcomeVideo) {
+        welcomeVideo.pause();
+    }
+
+    if (welcomeModal) {
+        welcomeModal.classList.add('hidden');
+    }
+}
+
+closeWelcomeVideo?.addEventListener('click', closeWelcomeModal);
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        closeWelcomeModal();
+    }
+});
+
+welcomeModal?.addEventListener('click', function (event) {
+    if (event.target === welcomeModal) {
+        closeWelcomeModal();
+    }
+});
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6080655389821816"
      crossorigin="anonymous"></script>
@@ -13,6 +40,52 @@
     <meta name="keywords" content="innovation, entrepreneurship, digital, Nasarawa, training, youth empowerment">
     <title>Digital Nasarawa Innovation Hub</title>
     <link rel="stylesheet" href="css/styles.css">
+   <style>
+    .welcome-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.78);
+    }
+
+    .welcome-modal.hidden {
+        display: none;
+    }
+
+    .welcome-modal-content {
+        position: relative;
+        width: min(900px, 92vw);
+    }
+
+    .welcome-modal video {
+        display: block;
+        width: 100%;
+        max-height: 80vh;
+        border-radius: 12px;
+        background: #000;
+    }
+
+    .welcome-modal-close {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        z-index: 2;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: #fff;
+        color: #111;
+        font-size: 24px;
+        line-height: 38px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    }
+</style>
     <style>
         html, body {
             height: 100%;
@@ -119,6 +192,16 @@
     </style>
 </head>
 <body>
+   <div id="welcome-modal" class="welcome-modal" role="dialog" aria-modal="true" aria-label="Welcome video">
+    <div class="welcome-modal-content">
+        <button id="close-welcome-video" class="welcome-modal-close" type="button" aria-label="Close welcome video">&times;</button>
+
+        <video controls autoplay muted playsinline preload="metadata">
+            <source src="vids/DNIHUB%20Academy.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+</div>
     <div id="cookie-popup" class="cookie-popup" role="dialog" aria-live="polite" aria-label="Cookie preferences">
         <h3>Cookies & third-party services</h3>
         <p>
