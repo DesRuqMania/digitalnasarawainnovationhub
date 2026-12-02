@@ -30,6 +30,20 @@ welcomeModal?.addEventListener('click', function (event) {
         closeWelcomeModal();
     }
 });
+
+        function closeWelcomeModal() {
+    localStorage.setItem('dni_welcome_video_seen', 'true');
+
+    if (welcomeVideo) {
+        welcomeVideo.pause();
+    }
+
+    welcomeModal.classList.add('hidden');
+}
+
+if (localStorage.getItem('dni_welcome_video_seen') === 'true') {
+    welcomeModal.classList.add('hidden');
+}
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6080655389821816"
      crossorigin="anonymous"></script>
