@@ -2,49 +2,7 @@
 <html lang="en">
 <head>
     <script async custom-element="amp-auto-ads"
-        src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js">
-    const welcomeModal = document.getElementById('welcome-modal');
-const welcomeVideo = welcomeModal?.querySelector('video');
-const closeWelcomeVideo = document.getElementById('close-welcome-video');
-
-function closeWelcomeModal() {
-    if (welcomeVideo) {
-        welcomeVideo.pause();
-    }
-
-    if (welcomeModal) {
-        welcomeModal.classList.add('hidden');
-    }
-}
-
-closeWelcomeVideo?.addEventListener('click', closeWelcomeModal);
-
-document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-        closeWelcomeModal();
-    }
-});
-
-welcomeModal?.addEventListener('click', function (event) {
-    if (event.target === welcomeModal) {
-        closeWelcomeModal();
-    }
-});
-
-        function closeWelcomeModal() {
-    localStorage.setItem('dni_welcome_video_seen', 'true');
-
-    if (welcomeVideo) {
-        welcomeVideo.pause();
-    }
-
-    welcomeModal.classList.add('hidden');
-}
-
-if (localStorage.getItem('dni_welcome_video_seen') === 'true') {
-    welcomeModal.classList.add('hidden');
-}
-    </script>
+        src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6080655389821816"
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-6080655389821816">
@@ -245,7 +203,7 @@ if (localStorage.getItem('dni_welcome_video_seen') === 'true') {
         </div>
     </nav>
 
-    <main>
+    <main tabindex="-1">
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
@@ -625,6 +583,57 @@ if (localStorage.getItem('dni_welcome_video_seen') === 'true') {
             </div>
         </div>
     </footer>
+
+    <script>
+        const welcomeModal = document.getElementById('welcome-modal');
+        const welcomeVideo = welcomeModal?.querySelector('video');
+        const closeWelcomeVideo = document.getElementById('close-welcome-video');
+
+        function closeWelcomeModal() {
+            if (welcomeVideo) {
+                welcomeVideo.pause();
+            }
+
+            if (welcomeModal) {
+                welcomeModal.classList.add('hidden');
+                welcomeModal.setAttribute('aria-hidden', 'true');
+            }
+
+            try {
+                localStorage.setItem('dni_welcome_video_seen', 'true');
+            } catch (error) {
+                console.warn('Welcome video preference could not be saved:', error);
+            }
+
+            document.querySelector('main')?.focus();
+        }
+
+        closeWelcomeVideo?.addEventListener('click', closeWelcomeModal);
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeWelcomeModal();
+            }
+        });
+
+        welcomeModal?.addEventListener('click', function (event) {
+            if (event.target === welcomeModal) {
+                closeWelcomeModal();
+            }
+        });
+
+        try {
+            if (localStorage.getItem('dni_welcome_video_seen') === 'true') {
+                welcomeModal?.classList.add('hidden');
+                welcomeModal?.setAttribute('aria-hidden', 'true');
+            } else {
+                closeWelcomeVideo?.focus();
+            }
+        } catch (error) {
+            console.warn('Welcome video preference unavailable:', error);
+            closeWelcomeVideo?.focus();
+        }
+    </script>
 
     <script>
         const COOKIE_KEY = 'dni_cookie_consent';
